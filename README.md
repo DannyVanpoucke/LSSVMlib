@@ -8,6 +8,8 @@ smooth integration with scikit-learn based projects.
 ## Status
 - [x] Regressor Class
 - [ ] Classification Class
+   - [x] Binary Cclassifier
+   - [ ] Multiclass Classifier
 
 ## Install & uninstall in Jupyter-notebook and Google colaboratory
 !python -m pip install git+https://github.com/DannyVanpoucke/LSSVMlib#egg=LSSVMlib <br/>
