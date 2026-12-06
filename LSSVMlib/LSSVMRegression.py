@@ -26,25 +26,25 @@ from sklearn.base import BaseEstimator, RegressorMixin
 
 class LSSVMRegression(BaseEstimator, RegressorMixin):
     """
-    An Least Squared Support Vector Machine (LS-SVM) regression class, build
+    A Least Squared Support Vector Machine (LS-SVM) regression class, built
     on the BaseEstimator and RegressorMixin base classes of sklearn.
-    (Let's hope furture upgrades of python sk-learn just doesn't break this...
+    (Let's hope future upgrades of scikit-learn doesn't break this...
     consider this a python feature)
 
     Attributes:
-        - gamma : the hyper-parameter (float)
-        - kernel: the kernel used     (string)
+        - gamma : the regularization hyper-parameter (float)
+        - kernel: the kerneltype ('linear', 'poly', 'rbf') used     (string)
         - kernel_: the actual kernel function
         - x : the data on which the LSSVM is trained (call it support vectors)
         - y : the targets for the training data
         - coef_ : coefficents of the support vectors
-        - intercept_ : intercept term
+        - intercept_ : bias term
 
     """
     def __init__(self, gamma: float = 1.0, kernel: str = None, c: float = 1.0,
                  d: float = 2, sigma: float = 1.0):
         """
-        Create a new regressor
+        Create a new LS-SVM regressor
 
         Parameters:
             - gamma: floating point value for the hyper-parameter gamma, DEFAULT=1.0
@@ -92,8 +92,8 @@ class LSSVMRegression(BaseEstimator, RegressorMixin):
     def set_params(self, **parameters):
         """
             Set the parameters of the class. Important note: This should do
-            anything that is done to relevant parameters in __init__ as
-            sklearn's GridSearchCV uses this instead of init.
+            anything that is done to relevant parameters in __init__() as
+            scikit-learn's GridSearchCV uses this instead of init.
             More info:  https://scikit-learn.org/stable/developers/develop.html
         """
         #print("SETTING PARAMETERS IN LSSVM:",parameters.items())
@@ -245,7 +245,7 @@ class LSSVMRegression(BaseEstimator, RegressorMixin):
         ==> that is for classification, for regression slightly different cf Dilmen paper 2017
 
         self.y: 1D array
-        self.X: 2D array (with rows the vectors: X[0,:] first vector)
+        self.x: 2D array (with rows the vectors: x[0,:] first vector)
 
         Set the class parameters:
             - self.intercept_ : intercept
